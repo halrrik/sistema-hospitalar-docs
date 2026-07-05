@@ -243,6 +243,51 @@ El convenio actual del paciente es suficiente para MVP1. El historial de cambios
 
 Para MVP1 se recomienda dashboard básico. Métricas avanzadas por especialidad, médico, períodos históricos o tendencias pueden quedar para MVP2.
 
+## Regla funcional: cierre de consulta o atención
+
+Al finalizar una consulta o atención, el médico puede emitir uno, varios o ninguno de los siguientes resultados clínicos:
+
+- diagnóstico;
+- receta médica o indicación de medicamentos;
+- solicitud de exámenes;
+- encaminamiento médico a otra especialidad o profesional;
+- ninguna emisión clínica, cuando el médico considere que no corresponde.
+
+El sistema no debe obligar al médico a emitir todos los documentos. Cada elemento debe ser opcional y depender de la decisión médica.
+
+La consulta se finaliza mediante un botón de cierre. Al confirmar el cierre:
+
+1. Se registra `fin_at` en la consulta.
+2. Se calcula o permite calcular la duración del atendimento a partir de `inicio_at` y `fin_at`.
+3. Se actualiza el estado de la admisión según la regla definida para MVP1.
+4. Se liberan para visualización, impresión o PDF los documentos clínicos que hayan sido registrados.
+5. El atendimento queda disponible en el histórico del paciente.
+
+## Regla técnica: documentos emitidos
+
+Toda documentación clínica o administrativa emitida por el sistema debe seguir un layout común.
+
+La estrategia inicial será generar documentos mediante vistas HTML con CSS específico para impresión/PDF. El contenido textual se inyectará en el layout según el tipo de documento.
+
+Documentos candidatos para el MVP1:
+
+- resumen de atención;
+- receta médica simple;
+- solicitud de exámenes;
+- encaminamiento médico;
+- constancia o documento básico de admisión, si fuera necesario.
+
+Requisitos mínimos del layout:
+
+- encabezado institucional de la clínica;
+- datos del paciente;
+- datos del médico cuando aplique;
+- fecha y hora de emisión;
+- identificación de la admisión o atención;
+- cuerpo del documento;
+- área de firma o identificación profesional;
+- estilo compatible con impresión y exportación a PDF.
+
 ## Deudas técnicas detectadas
 
 - Validar campos usados en Models pero no confirmados en migrations leídas, como `active`, `nombre_completo`, `id_especialidad`, `created_by` y `updated_by`.
@@ -250,6 +295,8 @@ Para MVP1 se recomienda dashboard básico. Métricas avanzadas por especialidad,
 - Revisar relación `SignoVital::users()`, porque el nombre del método no coincide con la relación declarada.
 - Definir una única estructura oficial para recetas en MVP1.
 - Confirmar si `perfil_user` queda fuera del MVP1 o si será activado como modelo oficial de múltiples perfiles.
+- Definir el estado exacto de la admisión después del cierre de consulta.
+- Definir si los documentos emitidos quedan persistidos como registros propios o si se generan bajo demanda desde los datos clínicos.
 
 ## Decisión operativa inicial
 
@@ -262,3 +309,4 @@ El MVP1 debe priorizar el flujo clínico mínimo estable:
 5. Inicio y cierre de consulta.
 6. Diagnóstico, anotaciones, exámenes solicitados y receta simple.
 7. Destino final de la admisión.
+8. Emisión de documentos clínicos en layout HTML/CSS reutilizable para impresión o PDF.
