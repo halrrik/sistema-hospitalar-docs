@@ -18,6 +18,7 @@ Todo el contenido está organizado en carpetas temáticas dentro de `docs/`.
 
 - **Discovery**
   - [Jornadas y Mapa de Usuario (personas, flujo, hace/no hace)](04-discovery/Jornadas-y-Mapa-de-Usuario.md)
+  - [Contexto, Relações, Jornada de Usuário, Conceito e Lógica do Sistema](04-discovery/Contexto-Produto-Relacoes-Logica.md)
 
 - **Modelo de Datos**
   - [Modelo ER Textual (tablas y relaciones)](05-modelo-datos/Modelo-ER-Textual.md)
