@@ -3,7 +3,7 @@
 **Proyecto:** Sistema Hospitalar  
 **Repositorio backend:** `halrrik/sistema-hospitalar`  
 **Tipo:** Documento técnico de referencia  
-**Estado:** Borrador inicial para discovery backend
+**Estado:** Borrador inicial para discovery backend  
 
 ## Objetivo
 
@@ -199,6 +199,8 @@ erDiagram
 
 ## Componentes recomendados para MVP1
 
+Mantener en el alcance inicial:
+
 - `users`
 - `perfiles`
 - `tipos_documentos`
@@ -237,6 +239,10 @@ Solicitar exámenes puede ser parte de MVP1. Registrar resultados de exámenes p
 
 El convenio actual del paciente es suficiente para MVP1. El historial de cambios de convenio puede ser diferido.
 
+### Dashboards avanzados
+
+Para MVP1 se recomienda dashboard básico. Métricas avanzadas por especialidad, médico, períodos históricos o tendencias pueden quedar para MVP2.
+
 ## Regla funcional: cierre de consulta o atención
 
 Al finalizar una consulta o atención, el médico puede emitir uno, varios o ninguno de los siguientes resultados clínicos:
@@ -271,12 +277,36 @@ Documentos candidatos para el MVP1:
 - encaminamiento médico;
 - constancia o documento básico de admisión, si fuera necesario.
 
+Requisitos mínimos del layout:
+
+- encabezado institucional de la clínica;
+- datos del paciente;
+- datos del médico cuando aplique;
+- fecha y hora de emisión;
+- identificación de la admisión o atención;
+- cuerpo del documento;
+- área de firma o identificación profesional;
+- estilo compatible con impresión y exportación a PDF.
+
 ## Deudas técnicas detectadas
 
 - Validar campos usados en Models pero no confirmados en migrations leídas, como `active`, `nombre_completo`, `id_especialidad`, `created_by` y `updated_by`.
 - Revisar mezcla de nombres de foreign keys: `id_admision` vs `admision_id`, `id_medico` vs `medico_id`.
-- Revisar relación `SignoVital::users()`.
+- Revisar relación `SignoVital::users()`, porque el nombre del método no coincide con la relación declarada.
 - Definir una única estructura oficial para recetas en MVP1.
-- Confirmar si `perfil_user` queda fuera del MVP1.
+- Confirmar si `perfil_user` queda fuera del MVP1 o si será activado como modelo oficial de múltiples perfiles.
 - Definir el estado exacto de la admisión después del cierre de consulta.
 - Definir si los documentos emitidos quedan persistidos como registros propios o si se generan bajo demanda desde los datos clínicos.
+
+## Decisión operativa inicial
+
+El MVP1 debe priorizar el flujo clínico mínimo estable:
+
+1. Registro de usuario/paciente/médico.
+2. Catálogos básicos.
+3. Admisión o agendamiento.
+4. Registro de signos vitales.
+5. Inicio y cierre de consulta.
+6. Diagnóstico, anotaciones, exámenes solicitados y receta simple.
+7. Destino final de la admisión.
+8. Emisión de documentos clínicos en layout HTML/CSS reutilizable para impresión o PDF.
